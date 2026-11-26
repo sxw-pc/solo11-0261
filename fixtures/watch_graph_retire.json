@@ -1,0 +1,9 @@
+[
+  {
+    "op": "retire_edge",
+    "parent": "P",
+    "child": "X",
+    "generation": 2,
+    "event_id": "retire-p"
+  }
+]

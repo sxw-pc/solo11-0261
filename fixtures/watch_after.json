@@ -1,0 +1,13 @@
+[
+  {
+    "op": "watch-sample",
+    "event_id": "sample-q",
+    "watcher": "W"
+  },
+  {
+    "op": "watch-deliver",
+    "event_id": "packet-q",
+    "watcher": "W",
+    "payload": "sample"
+  }
+]

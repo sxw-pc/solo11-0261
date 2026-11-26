@@ -1,0 +1,30 @@
+[
+  {
+    "op": "register",
+    "uid": "P",
+    "name": "P",
+    "generation": 1,
+    "event_id": "reg-P"
+  },
+  {
+    "op": "register",
+    "uid": "Q",
+    "name": "Q",
+    "generation": 1,
+    "event_id": "reg-Q"
+  },
+  {
+    "op": "register",
+    "uid": "X",
+    "name": "X",
+    "generation": 1,
+    "event_id": "reg-X"
+  },
+  {
+    "op": "edge",
+    "parent": "P",
+    "child": "X",
+    "generation": 1,
+    "event_id": "p-x"
+  }
+]
