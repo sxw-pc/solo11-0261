@@ -1,3 +1,4 @@
+from . import footprint
 from .store import one,many
 
 SCHEMA='''
@@ -32,6 +33,9 @@ def handle(db,x):
             return {'decision':'descendant_still_active'}
         if one(db,"SELECT 1 FROM finalizer_claims WHERE resource_uid=? AND status='active'",(x['child'],)):
             return {'decision':'child_finalizer_pending'}
+        occupied = footprint.blockers(db,resource['uid'],resource['generation'])
+        if occupied:
+            return {'decision': 'worker_footprint_attached', 'slots': occupied}
         if not x.get('delete_receipt') or not x['success']:
             return {'decision':'child_delete_failed'}
         db.execute("UPDATE resources SET status='deleted' WHERE uid=?",(x['child'],))
@@ -61,6 +65,9 @@ def handle(db,x):
         if pending:return {'decision':'children_pending','children':[c['child_uid'] for c in pending]}
         if case['policy']=='foreground' and one(db,"SELECT 1 FROM cascade_children WHERE case_id=? AND status NOT IN ('deleted','orphaned')",(x['case'],)):
             return {'decision':'foreground_blocked'}
+        occupied = footprint.blockers(db,root['uid'],root['generation'])
+        if occupied:
+            return {'decision': 'worker_footprint_attached', 'slots': occupied}
         if not x.get('delete_receipt'):return {'decision':'parent_receipt_missing'}
         db.execute("UPDATE resources SET status='deleted' WHERE uid=?",(root['uid'],))
         db.execute("UPDATE owner_edges SET status='retired' WHERE parent_uid=? AND status='active'",(root['uid'],))

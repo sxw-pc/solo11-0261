@@ -1,0 +1,27 @@
+[
+  {
+    "op": "worker_detach",
+    "event_id": "worker",
+    "plan": "clean-A",
+    "slot": "A",
+    "expected_revision": 1,
+    "epoch": 1,
+    "digest": "a"
+  },
+  {
+    "op": "receipt",
+    "event_id": "receipt",
+    "id": "worker-receipt",
+    "plan": "clean-A",
+    "epoch": 1,
+    "action_key": "detach:A",
+    "digest": "a",
+    "result": "success"
+  },
+  {
+    "op": "release",
+    "event_id": "release",
+    "claim": "lease",
+    "epoch": 1
+  }
+]

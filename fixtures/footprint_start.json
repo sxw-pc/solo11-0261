@@ -1,0 +1,26 @@
+[
+  {
+    "op": "worker_attach",
+    "event_id": "attach",
+    "slot": "A",
+    "expected_revision": 0,
+    "resource": "service",
+    "generation": 1
+  },
+  {
+    "op": "claim",
+    "event_id": "claim",
+    "id": "lease",
+    "resource": "service",
+    "controller": "alpha",
+    "epoch": 1
+  },
+  {
+    "op": "plan",
+    "event_id": "plan",
+    "id": "clean-A",
+    "claim": "lease",
+    "action_key": "detach:A",
+    "digest": "a"
+  }
+]

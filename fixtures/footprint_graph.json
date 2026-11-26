@@ -1,0 +1,24 @@
+[
+  {
+    "op": "register",
+    "event_id": "register-service",
+    "uid": "service",
+    "name": "service",
+    "generation": 1
+  },
+  {
+    "op": "register",
+    "event_id": "register-other",
+    "uid": "other",
+    "name": "other",
+    "generation": 1
+  },
+  {
+    "op": "delete_request",
+    "event_id": "request",
+    "id": "request",
+    "target": "service",
+    "generation": 1,
+    "policy": "foreground"
+  }
+]
