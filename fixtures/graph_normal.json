@@ -1,0 +1,8 @@
+[
+ {"event_id":"g1","op":"register","uid":"P1","name":"app","generation":1},
+ {"event_id":"g2","op":"register","uid":"P2","name":"app","generation":1},
+ {"event_id":"g3","op":"register","uid":"C","name":"worker","generation":1},
+ {"event_id":"g4","op":"edge","parent":"P1","child":"C","generation":1},
+ {"event_id":"g5","op":"edge","parent":"P2","child":"C","generation":1},
+ {"event_id":"g6","op":"delete_request","id":"delete-P1","target":"P1","generation":1,"policy":"background"}
+]

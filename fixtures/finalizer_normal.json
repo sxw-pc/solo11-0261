@@ -1,0 +1,6 @@
+[
+ {"event_id":"f1","op":"claim","id":"claim-P1","resource":"P1","controller":"cleanup-a","epoch":3},
+ {"event_id":"f2","op":"plan","id":"cleanup-P1","claim":"claim-P1","action_key":"external-X","digest":"sha256:x"},
+ {"event_id":"f3","op":"receipt","id":"receipt-P1","plan":"cleanup-P1","epoch":3,"action_key":"external-X","digest":"sha256:x","result":"success"},
+ {"event_id":"f4","op":"release","claim":"claim-P1","epoch":3}
+]

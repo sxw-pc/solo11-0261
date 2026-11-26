@@ -1,0 +1,4 @@
+[
+ {"event_id":"path-1","op":"delete_child","id":"old-P1-child","case":"case-P1","child":"C","success":true,"delete_receipt":"late-old"},
+ {"event_id":"path-2","op":"close","id":"old-P1-close","case":"case-P1","delete_receipt":"late-old-parent"}
+]

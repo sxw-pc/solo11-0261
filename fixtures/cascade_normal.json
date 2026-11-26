@@ -1,0 +1,6 @@
+[
+ {"event_id":"c1","op":"open","id":"case-P1","request":"delete-P1"},
+ {"event_id":"c2","op":"delete_child","id":"delete-C-too-soon","case":"case-P1","child":"C","success":true,"delete_receipt":"worker-cleared"},
+ {"event_id":"c3","op":"orphan","id":"adopt-C","case":"case-P1","child":"C","new_owner":"P2","adoption_receipt":"owner-P2-accepted"},
+ {"event_id":"c4","op":"close","id":"delete-P1-receipt","case":"case-P1","delete_receipt":"parent-P1-gone"}
+]

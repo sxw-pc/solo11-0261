@@ -1,0 +1,6 @@
+[
+ {"event_id":"gf1","op":"edge","parent":"C","child":"P2","generation":1},
+ {"event_id":"gf2","op":"delete_request","id":"delete-P1","target":"P1","generation":1,"policy":"foreground"},
+ {"event_id":"gf3","op":"register","uid":"P3","name":"app","generation":1},
+ {"event_id":"gf4","op":"delete_request","id":"delete-P2","target":"P2","generation":1,"policy":"foreground"}
+]

@@ -1,0 +1,6 @@
+[
+ {"event_id":"cf1","op":"open","id":"case-P2","request":"delete-P2"},
+ {"event_id":"cf2","op":"close","id":"close-too-soon","case":"case-P2","delete_receipt":"parent-gone"},
+ {"event_id":"cf3","op":"delete_child","id":"delete-C","case":"case-P2","child":"C","success":true,"delete_receipt":"worker-cleared"},
+ {"event_id":"cf4","op":"close","id":"delete-P2-receipt","case":"case-P2","delete_receipt":"parent-P2-gone"}
+]

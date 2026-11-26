@@ -1,0 +1,12 @@
+[
+ {"event_id":"ff1","op":"claim","id":"claim-C-a","resource":"C","controller":"cleanup-a","epoch":3},
+ {"event_id":"ff2","op":"plan","id":"cleanup-C-old","claim":"claim-C-a","action_key":"external-C","digest":"sha256:c"},
+ {"event_id":"ff3","op":"claim","id":"claim-C-b","resource":"C","controller":"cleanup-b","epoch":4},
+ {"event_id":"ff4","op":"receipt","id":"late-old-receipt","plan":"cleanup-C-old","epoch":3,"action_key":"external-C","digest":"sha256:c","result":"success"},
+ {"event_id":"ff5","op":"compensate","id":"compensate-C","plan":"cleanup-C-old","review_receipt":"independent-review"},
+ {"event_id":"ff6","op":"plan","id":"cleanup-C-new","claim":"claim-C-b","action_key":"external-C","digest":"sha256:c"},
+ {"event_id":"ff7","op":"receipt","id":"failed-C","plan":"cleanup-C-new","epoch":4,"action_key":"external-C","digest":"sha256:c","result":"failed"},
+ {"event_id":"ff8","op":"retry","plan":"cleanup-C-new"},
+ {"event_id":"ff9","op":"receipt","id":"success-C","plan":"cleanup-C-new","epoch":4,"action_key":"external-C","digest":"sha256:c","result":"success"},
+ {"event_id":"ff10","op":"release","claim":"claim-C-b","epoch":4}
+]
