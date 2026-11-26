@@ -1,0 +1,8 @@
+[
+  {
+    "op": "scratch-wipe",
+    "use": "hold-A",
+    "resource": "A",
+    "event_id": "wipe-A"
+  }
+]

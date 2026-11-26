@@ -1,3 +1,4 @@
+from . import scratch
 from .store import one,many
 
 SCHEMA='''
@@ -10,6 +11,8 @@ CREATE TABLE IF NOT EXISTS compensation_cases(id TEXT PRIMARY KEY,plan_id TEXT,o
 
 def handle(db,x):
     op=x['op']
+    if op=='scratch-wipe':
+        return scratch.wipe(db,x)
     if op=='claim':
         resource=one(db,'SELECT * FROM resources WHERE uid=?',(x['resource'],))
         if not resource or resource['status']=='deleted' or x['epoch']<1:return {'decision':'resource_unavailable'}

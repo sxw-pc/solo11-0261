@@ -1,3 +1,4 @@
+from . import scratch
 import hashlib
 import json
 from .store import one,many
@@ -8,7 +9,7 @@ CREATE TABLE IF NOT EXISTS owner_edges(parent_uid TEXT,child_uid TEXT,generation
 CREATE TABLE IF NOT EXISTS delete_requests(id TEXT PRIMARY KEY,target_uid TEXT,target_generation INTEGER,policy TEXT,body_hash TEXT,status TEXT);
 CREATE TABLE IF NOT EXISTS delete_snapshot(request_id TEXT,child_uid TEXT,child_generation INTEGER,PRIMARY KEY(request_id,child_uid));
 CREATE TABLE IF NOT EXISTS delete_snapshot_owners(request_id TEXT,child_uid TEXT,owner_uid TEXT,PRIMARY KEY(request_id,child_uid,owner_uid));
-'''
+''' + scratch.SCHEMA
 
 
 def descendants(db,root):
@@ -17,6 +18,10 @@ def descendants(db,root):
 
 def handle(db,x):
     op=x['op']
+    if op=='scratch-init':
+        return scratch.initialize(db,x)
+    if op=='scratch-reserve':
+        return scratch.reserve(db,x)
     if op=='register':
         old=one(db,'SELECT * FROM resources WHERE uid=?',(x['uid'],))
         if old:

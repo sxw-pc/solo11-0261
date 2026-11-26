@@ -1,0 +1,40 @@
+[
+  {
+    "op": "register",
+    "uid": "A",
+    "name": "A",
+    "generation": 1,
+    "event_id": "reg-A"
+  },
+  {
+    "op": "register",
+    "uid": "B",
+    "name": "B",
+    "generation": 1,
+    "event_id": "reg-B"
+  },
+  {
+    "op": "scratch-init",
+    "tape": "tape",
+    "length": 8,
+    "event_id": "initial"
+  },
+  {
+    "op": "scratch-reserve",
+    "id": "hold-A",
+    "resource": "A",
+    "tape": "tape",
+    "start": 0,
+    "end": 5,
+    "event_id": "reserve-A"
+  },
+  {
+    "op": "scratch-reserve",
+    "id": "hold-B",
+    "resource": "B",
+    "tape": "tape",
+    "start": 2,
+    "end": 6,
+    "event_id": "held-B"
+  }
+]

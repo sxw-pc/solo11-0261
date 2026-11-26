@@ -1,0 +1,11 @@
+[
+  {
+    "op": "scratch-reserve",
+    "id": "hold-B",
+    "resource": "B",
+    "tape": "tape",
+    "start": 2,
+    "end": 6,
+    "event_id": "reserve-B"
+  }
+]
