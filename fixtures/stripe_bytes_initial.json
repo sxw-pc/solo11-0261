@@ -1,0 +1,26 @@
+[
+  {
+    "op": "fragment_byte_write",
+    "event_id": "write-a-1",
+    "fragment": "a",
+    "observed_revision": 1,
+    "revision": 1,
+    "value": 6
+  },
+  {
+    "op": "fragment_byte_write",
+    "event_id": "write-target-1",
+    "fragment": "target",
+    "observed_revision": 1,
+    "revision": 1,
+    "value": 3
+  },
+  {
+    "op": "fragment_byte_write",
+    "event_id": "write-c-1",
+    "fragment": "c",
+    "observed_revision": 1,
+    "revision": 1,
+    "value": 5
+  }
+]

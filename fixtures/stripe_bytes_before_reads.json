@@ -1,0 +1,21 @@
+[
+  {
+    "op": "stripe_byte_read",
+    "event_id": "direct-pre",
+    "stripe": "set",
+    "fragments": [
+      "target"
+    ],
+    "coefficient": 2
+  },
+  {
+    "op": "stripe_byte_read",
+    "event_id": "xor-pre",
+    "stripe": "set",
+    "fragments": [
+      "a",
+      "c"
+    ],
+    "coefficient": 2
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "event_id": "create-target",
+    "op": "register",
+    "uid": "target",
+    "name": "frag-target",
+    "generation": 1
+  },
+  {
+    "event_id": "create-a",
+    "op": "register",
+    "uid": "a",
+    "name": "frag-a",
+    "generation": 1
+  },
+  {
+    "event_id": "create-b",
+    "op": "register",
+    "uid": "b",
+    "name": "frag-b",
+    "generation": 1
+  },
+  {
+    "event_id": "create-c",
+    "op": "register",
+    "uid": "c",
+    "name": "frag-c",
+    "generation": 1
+  },
+  {
+    "event_id": "create-d",
+    "op": "register",
+    "uid": "d",
+    "name": "frag-d",
+    "generation": 1
+  }
+]

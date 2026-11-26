@@ -1,0 +1,67 @@
+[
+  {
+    "event_id": "observe-target",
+    "op": "stripe_observation",
+    "id": "target",
+    "stripe": "set",
+    "resource": "target",
+    "generation": 1,
+    "position": "target",
+    "failure_domain": "C",
+    "coefficient": 2,
+    "revision": 1,
+    "readable": true
+  },
+  {
+    "event_id": "observe-a",
+    "op": "stripe_observation",
+    "id": "a",
+    "stripe": "set",
+    "resource": "a",
+    "generation": 1,
+    "position": "a",
+    "failure_domain": "A",
+    "coefficient": 1,
+    "revision": 1,
+    "readable": true
+  },
+  {
+    "event_id": "observe-b",
+    "op": "stripe_observation",
+    "id": "b",
+    "stripe": "set",
+    "resource": "b",
+    "generation": 1,
+    "position": "b",
+    "failure_domain": "B",
+    "coefficient": 1,
+    "revision": 1,
+    "readable": true
+  },
+  {
+    "event_id": "observe-c",
+    "op": "stripe_observation",
+    "id": "c",
+    "stripe": "set",
+    "resource": "c",
+    "generation": 1,
+    "position": "c",
+    "failure_domain": "A",
+    "coefficient": 3,
+    "revision": 1,
+    "readable": true
+  },
+  {
+    "event_id": "observe-d",
+    "op": "stripe_observation",
+    "id": "d",
+    "stripe": "set",
+    "resource": "d",
+    "generation": 1,
+    "position": "d",
+    "failure_domain": "B",
+    "coefficient": 2,
+    "revision": 1,
+    "readable": false
+  }
+]

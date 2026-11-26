@@ -1,0 +1,10 @@
+[
+  {
+    "op": "fragment_byte_write",
+    "event_id": "write-c-2",
+    "fragment": "c",
+    "observed_revision": 1,
+    "revision": 2,
+    "value": 2
+  }
+]

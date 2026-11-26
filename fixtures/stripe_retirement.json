@@ -1,0 +1,17 @@
+[
+  {
+    "event_id": "retire-target",
+    "op": "stripe_retire",
+    "fragment": "target"
+  },
+  {
+    "event_id": "retire-c",
+    "op": "stripe_retire",
+    "fragment": "c"
+  },
+  {
+    "event_id": "retire-a",
+    "op": "stripe_retire",
+    "fragment": "a"
+  }
+]

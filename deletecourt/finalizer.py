@@ -1,3 +1,5 @@
+from . import stripebytes
+from . import stripe
 from .store import one,many
 
 SCHEMA='''
@@ -5,11 +7,15 @@ CREATE TABLE IF NOT EXISTS finalizer_claims(id TEXT PRIMARY KEY,resource_uid TEX
 CREATE TABLE IF NOT EXISTS cleanup_plans(id TEXT PRIMARY KEY,claim_id TEXT,resource_uid TEXT,epoch INTEGER,action_key TEXT,digest TEXT,status TEXT,attempt INTEGER);
 CREATE TABLE IF NOT EXISTS cleanup_receipts(id TEXT PRIMARY KEY,plan_id TEXT,epoch INTEGER,action_key TEXT,digest TEXT,result TEXT,status TEXT);
 CREATE TABLE IF NOT EXISTS compensation_cases(id TEXT PRIMARY KEY,plan_id TEXT,old_epoch INTEGER,new_epoch INTEGER,status TEXT);
-'''
+''' + stripe.OBSERVATION_SCHEMA + stripebytes.SCHEMA
 
 
 def handle(db,x):
     op=x['op']
+    if op=='fragment_byte_write':
+        return stripebytes.write_byte(db,x)
+    if op=='stripe_observation':
+        return stripe.record(db,x)
     if op=='claim':
         resource=one(db,'SELECT * FROM resources WHERE uid=?',(x['resource'],))
         if not resource or resource['status']=='deleted' or x['epoch']<1:return {'decision':'resource_unavailable'}
