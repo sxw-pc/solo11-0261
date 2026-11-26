@@ -1,3 +1,4 @@
+from . import metering
 from .store import one,many
 
 SCHEMA='''
@@ -5,11 +6,13 @@ CREATE TABLE IF NOT EXISTS cascade_cases(id TEXT PRIMARY KEY,request_id TEXT,tar
 CREATE TABLE IF NOT EXISTS cascade_children(case_id TEXT,child_uid TEXT,child_generation INTEGER,status TEXT,PRIMARY KEY(case_id,child_uid));
 CREATE TABLE IF NOT EXISTS orphan_records(id TEXT PRIMARY KEY,case_id TEXT,child_uid TEXT,old_parent TEXT,new_owner TEXT,adoption_receipt TEXT,status TEXT);
 CREATE TABLE IF NOT EXISTS deletion_receipts(id TEXT PRIMARY KEY,case_id TEXT,resource_uid TEXT,generation INTEGER,result TEXT);
-'''
+''' + metering.CASCADE_SCHEMA
 
 
 def handle(db,x):
     op=x['op']
+    if op=='work_invoice':
+        return metering.invoice(db,x)
     if op=='open':
         request=one(db,'SELECT * FROM delete_requests WHERE id=?',(x['request'],))
         if not request or request['status']!='frozen':return {'decision':'request_unavailable'}

@@ -1,0 +1,22 @@
+[
+  {
+    "op": "work_meter",
+    "event_id": "meter-1",
+    "plan": "plan-1",
+    "receipt": "receipt-1",
+    "vendor": "V",
+    "worker": "W",
+    "start": 0,
+    "end": 6
+  },
+  {
+    "op": "work_meter",
+    "event_id": "meter-2",
+    "plan": "plan-2",
+    "receipt": "receipt-2",
+    "vendor": "V",
+    "worker": "W",
+    "start": 4,
+    "end": 10
+  }
+]

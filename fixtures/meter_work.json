@@ -1,0 +1,52 @@
+[
+  {
+    "op": "claim",
+    "event_id": "claim",
+    "id": "c",
+    "resource": "S",
+    "controller": "worker",
+    "epoch": 1
+  },
+  {
+    "op": "plan",
+    "event_id": "plan-1",
+    "id": "plan-1",
+    "claim": "c",
+    "action_key": "cleanup-1",
+    "digest": "cleanup-1"
+  },
+  {
+    "op": "receipt",
+    "event_id": "receipt-1",
+    "id": "receipt-1",
+    "plan": "plan-1",
+    "epoch": 1,
+    "action_key": "cleanup-1",
+    "digest": "cleanup-1",
+    "result": "success"
+  },
+  {
+    "op": "plan",
+    "event_id": "plan-2",
+    "id": "plan-2",
+    "claim": "c",
+    "action_key": "cleanup-2",
+    "digest": "cleanup-2"
+  },
+  {
+    "op": "receipt",
+    "event_id": "receipt-2",
+    "id": "receipt-2",
+    "plan": "plan-2",
+    "epoch": 1,
+    "action_key": "cleanup-2",
+    "digest": "cleanup-2",
+    "result": "success"
+  },
+  {
+    "op": "release",
+    "event_id": "release",
+    "claim": "c",
+    "epoch": 1
+  }
+]

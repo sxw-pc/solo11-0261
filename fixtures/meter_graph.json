@@ -1,0 +1,17 @@
+[
+  {
+    "op": "register",
+    "event_id": "rg",
+    "uid": "S",
+    "name": "S",
+    "generation": 1
+  },
+  {
+    "op": "delete_request",
+    "event_id": "dr",
+    "id": "request",
+    "target": "S",
+    "generation": 1,
+    "policy": "foreground"
+  }
+]

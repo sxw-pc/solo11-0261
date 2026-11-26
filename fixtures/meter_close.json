@@ -1,0 +1,22 @@
+[
+  {
+    "op": "open",
+    "event_id": "open",
+    "id": "case",
+    "request": "request"
+  },
+  {
+    "op": "close",
+    "event_id": "close",
+    "id": "close",
+    "case": "case",
+    "delete_receipt": "fixture"
+  },
+  {
+    "op": "work_invoice",
+    "event_id": "invoice",
+    "id": "invoice",
+    "case": "case",
+    "cents_per_tick": 5
+  }
+]
