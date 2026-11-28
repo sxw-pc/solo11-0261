@@ -1,0 +1,15 @@
+[
+  {"op": "register", "uid": "oldW", "name": "oldW", "generation": 1, "event_id": "pair-reg-oldW"},
+  {"op": "register", "uid": "oldE", "name": "oldE", "generation": 1, "event_id": "pair-reg-oldE"},
+  {"op": "scratch-init", "tape": "W", "length": 6, "event_id": "pair-init-W"},
+  {"op": "scratch-init", "tape": "E", "length": 6, "event_id": "pair-init-E"},
+  {"op": "scratch-reserve", "id": "old-W1", "resource": "oldW", "tape": "W", "start": 1, "end": 2, "event_id": "pair-old-W1"},
+  {"op": "scratch-reserve", "id": "old-W2", "resource": "oldW", "tape": "W", "start": 4, "end": 6, "event_id": "pair-old-W2"},
+  {"op": "scratch-reserve", "id": "old-E1", "resource": "oldE", "tape": "E", "start": 2, "end": 3, "event_id": "pair-old-E1"},
+  {"op": "scratch-reserve", "id": "old-E2", "resource": "oldE", "tape": "E", "start": 4, "end": 6, "event_id": "pair-old-E2"},
+  {"op": "scratch-pair-open", "ticket": "pair-1", "kind": "portable", "tapes": ["W", "E"], "records": [11, 17, 29], "required": 2, "event_id": "pair-open"},
+  {"op": "scratch-pair-stage", "ticket": "pair-1", "tape": "W", "event_id": "pair-stage-W"},
+  {"op": "scratch-pair-stage", "ticket": "pair-1", "tape": "E", "event_id": "pair-stage-E"},
+  {"op": "scratch-continue", "ticket": "pair-1", "tape": "W", "offsets": [0, 1], "event_id": "pair-read-W"},
+  {"op": "scratch-continue", "ticket": "pair-1", "tape": "E", "offsets": [0, 1], "event_id": "pair-read-E"}
+]

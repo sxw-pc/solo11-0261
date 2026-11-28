@@ -22,6 +22,12 @@ def handle(db,x):
         return scratch.initialize(db,x)
     if op=='scratch-reserve':
         return scratch.reserve(db,x)
+    if op=='scratch-pair-open':
+        return scratch.pair_open(db,x)
+    if op=='scratch-pair-stage':
+        return scratch.pair_stage(db,x)
+    if op=='scratch-continue':
+        return scratch.pair_continue(db,x)
     if op=='register':
         old=one(db,'SELECT * FROM resources WHERE uid=?',(x['uid'],))
         if old:
